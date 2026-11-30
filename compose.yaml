@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: loja
+      POSTGRES_USER: loja
+      POSTGRES_PASSWORD: ${LOJA_DB_PASSWORD:-loja-local}
+    ports:
+      - "127.0.0.1:${LOJA_DB_PORT:-5432}:5432"
+    volumes:
+      - loja_dados:/var/lib/postgresql/data
+volumes:
+  loja_dados:
